@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>منصة الألعاب - نموذج تجريبي</title>
+<style>
+:root{--blue:#0799ed;--blue2:#078fe0;--ink:#172b38;--muted:#71808a;--pale:#e9eef8;--bg:#f5f8fb;--line:#d8e0e6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#fff}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+#app{max-width:720px;min-height:100vh;margin:auto;background:#fff;position:relative;padding-bottom:76px;overflow:hidden}
+.screen{display:none;min-height:calc(100vh - 76px)}.screen.active{display:block}
+.topbrand{height:78px;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#fff}
+.logo{font-weight:900;font-style:italic;font-size:27px;letter-spacing:-1px;color:#152d4c}.logo span{color:var(--blue);text-decoration:underline}
+.round{width:48px;height:48px;border-radius:50%;background:#e8f5fc;color:#087fbd;font-size:23px;display:grid;place-items:center}
+.heading{text-align:center;font-size:29px;margin:10px 0 28px;font-weight:500}
+.reg-intro{height:430px;background-color:#e4eaf3;background-image:radial-gradient(circle at 15px 15px,#cbd4df 2px,transparent 3px),radial-gradient(circle at 45px 45px,#cbd4df 2px,transparent 3px);background-size:80px 80px;display:flex;align-items:flex-end}
+.reg-panel{background:#e9eef8;border-radius:34px 34px 0 0;width:100%;padding:42px 28px 70px;min-height:650px}
+.reg-title{font-size:48px;font-weight:bold;text-align:right;margin:0 8px 35px}
+.method{height:114px;border-radius:28px;background:#fff;box-shadow:0 3px 5px #172b3812;margin:17px 0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:28px;color:#172b38;width:100%}
+.method-icon{width:70px;height:70px;border-radius:50%;background:#e8f6fd;color:var(--blue);display:grid;place-items:center;font-size:34px;font-weight:bold}
+.login-line{text-align:center;color:#78838a;font-size:23px;margin:40px 0}.link{color:var(--blue);font-weight:bold}
+.subhead{height:145px;display:flex;align-items:center;justify-content:center;position:relative;font-size:31px;color:#6e7b83;border-bottom:1px solid #f0f0f0}
+.back{position:absolute;right:26px;background:none;font-size:38px;color:#64727b;top:40px}
+.formwrap{background:#e9eef8;padding:35px 28px 24px;min-height:calc(100vh - 220px)}
+.formcard{background:#fff;border-radius:28px;padding:24px 28px;box-shadow:0 2px 5px #00000012}
+.field{padding:14px 0 18px;border-bottom:1px solid #d5dadd;margin-bottom:20px}
+.field:last-child{border:0;margin:0}.field label{display:block;color:#778188;font-size:23px;margin-bottom:8px}
+.field input,.field select{width:100%;border:0;outline:0;background:transparent;color:#1d2c36;font-size:25px;padding:2px 0}
+.field select{appearance:auto}
+.policy{text-align:center;color:var(--blue);font-size:22px;font-weight:bold;margin:28px 0 22px;line-height:2}
+.agree{display:flex;align-items:flex-start;gap:12px;font-size:22px;line-height:1.7;color:#1c2c36}
+.agree input{width:28px;height:28px;accent-color:var(--blue);flex-shrink:0;margin-top:6px}
+.primary{width:100%;height:88px;border-radius:23px;background:var(--blue);color:white;font-size:29px;font-weight:bold}
+.sticky-action{position:sticky;bottom:0;background:#fff;padding:18px 28px 22px;border-radius:26px 26px 0 0;box-shadow:0 -3px 14px #0000000b}
+.notice{position:fixed;top:18px;left:4%;right:4%;max-width:650px;margin:auto;background:white;border-radius:12px;padding:9px 13px;box-shadow:0 5px 25px #0003;z-index:30;display:none;font-size:13px;text-align:center}
+.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:22px;z-index:20}
+.modal{background:white;border-radius:28px;width:100%;max-width:600px;padding:28px 24px;text-align:center}
+.checkmark{width:100px;height:100px;border-radius:50%;background:var(--blue);border:12px solid #dff3ff;color:#fff;font-size:54px;display:grid;place-items:center;margin:0 auto 25px}
+.modal h2{font-size:34px;margin:12px 0 28px}.credentials{background:#f0f6fb;border-radius:18px;padding:20px;text-align:right;font-size:19px;margin-bottom:24px}
+.credrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.credrow b{direction:ltr;color:#172b38;font-size:22px}
+.twobtn{display:flex;gap:12px;margin:22px 0}.softbtn{flex:1;background:#e9eef8;border-radius:18px;padding:18px;font-size:21px;color:#52616b}
+.home-top{display:flex;align-items:center;justify-content:space-between;padding:12px 28px}.home-title{text-align:center;font-size:30px;margin:12px 0 26px}
+.balancebar{display:flex;gap:20px;padding:0 28px 28px;align-items:center}.deposit-quick{background:var(--blue);color:#fff;border-radius:22px;padding:20px 24px;font-size:25px;white-space:nowrap}.balance{background:#e9eef8;border-radius:22px;flex:1;padding:20px;display:flex;justify-content:space-between;align-items:center;font-size:22px}
+.filters{display:flex;gap:12px;overflow:auto;padding:28px 28px 18px;background:#f0f5f9;scrollbar-width:none}.filter{border-radius:40px;background:#fff;padding:16px 24px;white-space:nowrap;font-size:22px;box-shadow:0 2px 5px #0001}.filter.active{background:var(--blue);color:#fff}
+.games{background:#f0f5f9;padding:24px 28px 35px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.game{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 3px 7px #0002;position:relative;cursor:pointer}
+.game-art{height:190px;display:grid;place-items:center;color:white;font-weight:900;font-size:34px;text-shadow:0 3px 8px #0008;position:relative;overflow:hidden}
+.game-art.apple{background:radial-gradient(circle at 50% 40%,#e8f7a5,#399d44 48%,#173e25)}
+.game-art.crash{background:radial-gradient(circle at 50% 40%,#ffcb50,#9d174f 55%,#381346)}
+.game-art.hilo{background:linear-gradient(135deg,#064b47,#102f35)}
+.game-art.gems{background:linear-gradient(135deg,#a32d16,#f0a51c,#53122e)}
+.game-art span{font-size:76px;filter:drop-shadow(0 4px 5px #0006)}
+.game-info{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:22px}
+.star{color:var(--blue);font-size:28px}.tag{position:absolute;top:0;right:0;background:var(--blue);color:#fff;padding:8px 15px;border-radius:0 0 0 16px;font-weight:bold}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;max-width:720px;margin:auto;height:76px;background:#fff;border-top:1px solid #e2e7eb;display:flex;justify-content:space-around;z-index:10}
+.navitem{flex:1;background:#fff;color:#68747d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}.navitem .ico{font-size:28px}.navitem.active{color:var(--blue)}
+.pagebar{height:90px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:30px;color:#71808a;border-bottom:1px solid #edf0f2}
+.deposit-page{background:#e8edef;min-height:calc(100vh - 166px);padding:32px 28px}
+.account{font-size:27px;font-weight:bold;color:#234456;margin-bottom:30px;display:flex;align-items:center;gap:18px}
+.green-label{display:inline-block;background:#28723d;color:#fff;padding:22px 28px;font-size:25px;margin-bottom:28px}
+.accordion{background:#d9dfe1;padding:27px 24px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;font-size:27px;color:#294657;min-height:110px}
+.alert-icon{width:72px;height:72px;border-radius:50%;background:#1c303b;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:bold}
+.recommended{background:#dcebd9;margin:28px -28px -32px;padding:28px}
+.recommended h3{text-align:center;font-size:27px;margin:12px 0 30px}
+.payments{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.payment{background:#fff;box-shadow:0 2px 5px #0002;text-align:center;overflow:hidden}
+.paylogo{height:170px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:24px;color:#334}
+.paylogo .symbol{font-size:48px;margin-left:10px}
+.payname{background:#4a4a4a;color:white;padding:22px 8px;font-size:23px}
+.detailpage{padding:28px;background:#eef3f8;min-height:calc(100vh - 166px)}
+.detailbox{background:white;border-radius:22px;padding:24px;margin-bottom:18px;font-size:21px;line-height:1.8}
+@media(max-width:390px){.reg-title{font-size:40px}.method{font-size:23px;height:98px}.method-icon{width:58px;height:58px}.games{gap:12px;padding:18px}.game-art{height:150px}.game-info{font-size:18px;padding:0 12px}.deposit-page{padding:24px 18px}.recommended{margin-left:-18px;margin-right:-18px}.paylogo{height:135px}.payname{font-size:19px}}
+
+/* Mobile-first sizing corrections */
+@media (max-width: 600px) {
+  #app { width:100%; max-width:100%; padding-bottom:68px; }
+  .screen { min-height:calc(100svh - 68px); }
+  .reg-intro { height: min(38svh, 300px); min-height:220px; }
+  .reg-panel { min-height:calc(100svh - 180px); padding:28px 18px 48px; border-radius:26px 26px 0 0; }
+  .reg-title { font-size:clamp(32px, 9vw, 40px); margin:0 4px 22px; }
+  .method { height:78px; border-radius:20px; margin:11px 0; padding:0 18px; font-size:clamp(18px, 5vw, 22px); }
+  .method-icon { width:50px; height:50px; font-size:26px; }
+  .login-line { font-size:17px; margin:28px 0; }
+  .subhead { height:96px; font-size:24px; }
+  .back { top:26px; right:18px; font-size:32px; }
+  .formwrap { padding:22px 16px 18px; min-height:calc(100svh - 165px); }
+  .formcard { border-radius:22px; padding:16px 18px; }
+  .field { padding:9px 0 13px; margin-bottom:12px; }
+  .field label { font-size:17px; margin-bottom:6px; }
+  .field input,.field select { font-size:19px; }
+  .policy { font-size:17px; margin:18px 0 14px; }
+  .agree { font-size:16px; gap:9px; line-height:1.65; }
+  .agree input { width:22px; height:22px; margin-top:3px; }
+  .sticky-action { padding:12px 16px 14px; }
+  .primary { height:62px; border-radius:16px; font-size:22px; }
+  .modal { padding:22px 18px; border-radius:24px; }
+  .checkmark { width:76px; height:76px; border-width:9px; font-size:40px; margin-bottom:18px; }
+  .modal h2 { font-size:26px; margin:10px 0 20px; }
+  .credentials { padding:14px; font-size:15px; }
+  .credrow b { font-size:17px; }
+  .softbtn { padding:13px 8px; font-size:16px; }
+  .home-top { padding:10px 16px; }
+  .logo { font-size:23px; }
+  .round { width:40px; height:40px; font-size:20px; }
+  .home-title { font-size:24px; margin:8px 0 18px; }
+  .balancebar { gap:10px; padding:0 16px 18px; }
+  .deposit-quick { padding:14px 15px; border-radius:16px; font-size:18px; }
+  .balance { padding:13px 12px; border-radius:16px; font-size:16px; }
+  .balance .round { width:34px; height:34px; }
+  .filters { gap:8px; padding:18px 16px 12px; }
+  .filter { padding:11px 16px; font-size:16px; }
+  .games { padding:16px; gap:12px; }
+  .game { border-radius:20px; }
+  .game-art { height:clamp(105px, 32vw, 145px); font-size:24px; }
+  .game-art span { font-size:54px; }
+  .game-info { height:auto; min-height:54px; padding:8px 11px; font-size:15px; gap:6px; }
+  .star { font-size:22px; }
+  .tag { font-size:12px; padding:6px 10px; }
+  .bottomnav { height:68px; }
+  .navitem { font-size:12px; }
+  .navitem .ico { font-size:22px; }
+  .pagebar { height:72px; padding:0 16px; font-size:22px; }
+  .deposit-page { min-height:calc(100svh - 140px); padding:22px 16px; }
+  .account { font-size:19px; gap:10px; margin-bottom:22px; flex-wrap:wrap; }
+  .green-label { padding:15px 20px; font-size:18px; margin-bottom:18px; }
+  .accordion { padding:16px 14px; margin:14px 0; min-height:78px; font-size:18px; gap:12px; }
+  .alert-icon { width:48px; height:48px; font-size:25px; flex-shrink:0; }
+  .recommended { margin:22px -16px -22px; padding:20px 16px; }
+  .recommended h3 { font-size:21px; margin:8px 0 20px; }
+  .payments { gap:14px; }
+  .paylogo { height:112px; font-size:16px; }
+  .paylogo .symbol { font-size:34px; margin-left:6px; }
+  .payname { padding:14px 6px; font-size:16px; }
+  .detailpage { padding:18px 16px; }
+  .detailbox { padding:18px; border-radius:18px; font-size:17px; }
+}
+@media (max-width:360px) {
+  .games { gap:9px; padding:12px; }
+  .game-info { font-size:13px; padding:7px 8px; }
+  .balancebar { gap:8px; }
+  .deposit-quick { font-size:16px; padding:12px; }
+  .filter { padding:10px 13px; }
+}
+
+
+/* Registration screen: match the supplied first screenshot on phones */
+@media (max-width: 600px) {
+  #register {
+    min-height: 100svh;
+    position: relative;
+    background-color: #e4eaf3;
+    background-image:
+      radial-gradient(circle at 18px 18px, transparent 16px, #cbd4df 17px, #cbd4df 19px, transparent 20px),
+      radial-gradient(circle at 62px 62px, transparent 12px, #cbd4df 13px, #cbd4df 15px, transparent 16px);
+    background-size: 112px 112px;
+  }
+  #register .reg-intro {
+    display: block;
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    background: transparent;
+  }
+  #register .reg-panel {
+    position: absolute;
+    top: 37svh;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-height: 63svh;
+    height: auto;
+    padding: 30px 18px 42px;
+    border-radius: 28px 28px 0 0;
+    background: #e9eef8;
+  }
+  #register .reg-title {
+    font-size: clamp(34px, 9vw, 40px);
+    line-height: 1.25;
+    text-align: right;
+    margin: 0 4px 24px;
+    color: #101f2b;
+  }
+  #register .method {
+    width: 100%;
+    height: 78px;
+    margin: 10px 0;
+    padding: 0 18px;
+    border-radius: 20px;
+    font-size: clamp(19px, 5.2vw, 23px);
+    box-shadow: 0 2px 5px rgba(20,40,55,.12);
+  }
+  #register .method-icon {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    font-size: 27px;
+  }
+  #register .login-line {
+    font-size: clamp(16px, 4.4vw, 19px);
+    margin: 26px 0 0;
+    line-height: 1.6;
+    text-align: center;
+  }
+}
+@media (max-width: 380px) {
+  #register .reg-panel { top: 35svh; padding-top: 26px; }
+  #register .reg-title { margin-bottom: 18px; }
+  #register .method { height: 70px; margin: 9px 0; }
+  #register .method-icon { width: 46px; height: 46px; flex-basis: 46px; }
+}
+
+
+.payment{border:0;padding:0;width:100%;display:block;cursor:pointer;font-family:inherit}
+.payment:focus-visible{outline:3px solid #0799ed;outline-offset:3px}
+#walletDetail .detailbox .field{margin-bottom:12px}
+#walletDetail .detailbox .field:last-child{margin-bottom:0}
+#walletDetail input[type=file]{max-width:100%;color:#53636d}
+
+
+/* Deposit detail modal styled to closely match the supplied reference screenshot */
+.wallet-modal-screen{
+  display:none; position:fixed!important; inset:0; z-index:60;
+  min-height:100svh!important; background:rgba(0,0,0,.52);
+  padding:0 4% 3%; overflow-y:auto; align-items:center; justify-content:center;
+}
+.wallet-modal-screen.active{display:flex!important;visibility:visible!important;opacity:1!important}
+.wallet-modal{
+  width:100%; max-width:640px; max-height:94svh; overflow-y:auto;
+  background:#eaf0ef; border:0; border-radius:0; box-shadow:none;
+}
+.wallet-modal-head{
+  height:220px; background:#fff; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.wallet-close{
+  position:absolute; top:12px; left:22px; background:transparent;
+  color:#9ba5a5; font-size:48px; line-height:1; font-weight:300;
+}
+.vodafone-mark{display:flex;align-items:center;gap:18px;direction:ltr;color:#c90016;font-weight:bold}
+.vodafone-symbol{
+  width:66px;height:66px;border-radius:50%;background:#d20a1e;color:#fff;
+  display:grid;place-items:center;font-size:52px;line-height:1;font-weight:bold;
+}
+.vodafone-word{font-size:19px;line-height:1.15;text-align:center}
+.vodafone-word b{color:#263f50;font-size:18px}
+.wallet-modal-body{padding:28px 28px 24px;background:#eaf0ef}
+.wallet-instruction{
+  background:#2e6e3a;color:#fff;text-align:center;padding:28px 22px;
+  font-size:25px;line-height:1.55;margin:0 0 28px;
+}
+.wallet-number-row{
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;
+  color:#294454;font-size:25px;margin:0 0 30px;min-height:48px;
+}
+.wallet-number-row strong{font-size:27px;letter-spacing:.2px}
+.wallet-copy{background:transparent;color:#76a36d;font-size:36px;padding:0 4px}
+.wallet-form-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;
+  margin:0 0 34px;
+}
+.wallet-form-row label,.wallet-upload-row>label:first-child{
+  color:#294454;font-size:22px;line-height:1.55;text-align:right;
+}
+.wallet-form-row input{
+  min-width:0;width:100%;height:96px;background:#fff;border:1px solid #cbd2d3;
+  border-radius:0;text-align:center;color:#334955;font-size:27px;padding:8px;
+}
+.wallet-form-row input::placeholder{color:#92999b}
+.wallet-upload-row{
+  display:grid;grid-template-columns:1fr 172px;gap:8px 18px;align-items:center;
+  margin:0 0 28px;
+}
+.wallet-upload-row>label:first-child{grid-column:1;grid-row:1}
+.wallet-upload-button{
+  grid-column:2;grid-row:1;width:100%;height:116px;border:1px dashed #aebbbd;
+  border-radius:12px;background:#dce5e7;display:grid;place-items:center;
+  color:#48616c;font-size:54px;cursor:pointer;
+}
+.wallet-file-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+.wallet-file-note{grid-column:1/-1;text-align:center;color:#9aa1a0;font-size:17px;line-height:1.5}
+.wallet-preview{grid-column:1/-1;text-align:center}
+.wallet-preview img{max-width:100%;max-height:180px;border-radius:8px}
+.wallet-confirm{
+  width:100%;height:108px;background:#2e6e3a;color:#fff;border-radius:0;
+  font-size:32px;font-weight:bold;
+}
+.wallet-demo-note{text-align:center;color:#60716c;font-size:13px;line-height:1.5;margin:10px 0 0}
+@media(max-width:600px){
+ .wallet-modal-screen{padding:0 4% 2%;align-items:center}
+ .wallet-modal{max-height:94svh}
+ .wallet-modal-head{height:220px}
+ .wallet-modal-body{padding:28px 28px 24px}
+ .wallet-instruction{font-size:clamp(19px,4.6vw,25px);padding:26px 16px;margin-bottom:26px}
+ .wallet-number-row{font-size:clamp(18px,4.5vw,24px);gap:10px;margin-bottom:28px;flex-wrap:nowrap}
+ .wallet-number-row strong{font-size:clamp(20px,4.8vw,26px)}
+ .wallet-form-row{gap:14px;margin-bottom:34px}
+ .wallet-form-row label,.wallet-upload-row>label:first-child{font-size:clamp(16px,4vw,21px)}
+ .wallet-form-row input{height:96px;font-size:24px}
+ .wallet-upload-row{grid-template-columns:1fr 172px;gap:8px 14px}
+ .wallet-upload-button{height:116px}
+ .wallet-file-note{font-size:16px}
+ .wallet-confirm{height:108px;font-size:30px}
+}
+@media(max-width:390px){
+ .wallet-modal-body{padding:20px 18px}
+ .wallet-modal-head{height:190px}
+ .wallet-form-row{grid-template-columns:1fr 1fr;gap:9px}
+ .wallet-form-row label,.wallet-upload-row>label:first-child{font-size:15px}
+ .wallet-form-row input{height:82px;font-size:20px}
+ .wallet-upload-row{grid-template-columns:1fr 120px;gap:8px}
+ .wallet-upload-button{height:100px;font-size:44px}
+ .wallet-number-row strong{font-size:19px}
+ .wallet-number-row{font-size:17px}
+ .wallet-confirm{height:88px;font-size:27px}
+}
+
+
+/* Final phone-fit adjustments: keep the complete deposit form inside the viewport */
+.wallet-modal-screen{
+  padding:8px 10px!important;
+  align-items:center!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+.wallet-modal{
+  width:min(100%, 520px)!important;
+  max-height:calc(100dvh - 16px)!important;
+  max-height:calc(100svh - 16px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.wallet-modal-head{height:clamp(112px, 20svh, 180px)!important;flex:0 0 auto}
+.wallet-modal-body{padding:clamp(12px, 3.8vw, 22px)!important}
+.wallet-instruction{
+  font-size:clamp(15px, 4.2vw, 21px)!important;
+  line-height:1.45!important;
+  padding:clamp(12px, 3vw, 20px)!important;
+  margin-bottom:clamp(12px, 3vw, 20px)!important;
+}
+.wallet-number-row{
+  font-size:clamp(15px, 4vw, 21px)!important;
+  gap:clamp(6px, 2vw, 12px)!important;
+  margin-bottom:clamp(14px, 3vw, 22px)!important;
+}
+.wallet-number-row strong{font-size:clamp(17px, 4.4vw, 23px)!important}
+.wallet-copy{font-size:clamp(25px, 7vw, 34px)!important}
+.wallet-form-row{
+  gap:clamp(8px, 2.5vw, 14px)!important;
+  margin-bottom:clamp(14px, 3.5vw, 22px)!important;
+}
+.wallet-form-row label,.wallet-upload-row>label:first-child{
+  font-size:clamp(13px, 3.6vw, 18px)!important;
+  line-height:1.45!important;
+}
+.wallet-form-row input{
+  height:clamp(58px, 11svh, 82px)!important;
+  font-size:clamp(17px, 4.5vw, 22px)!important;
+}
+.wallet-upload-row{
+  grid-template-columns:minmax(0,1fr) clamp(76px, 25vw, 130px)!important;
+  gap:8px 10px!important;
+  margin-bottom:clamp(12px, 3vw, 18px)!important;
+}
+.wallet-upload-button{
+  height:clamp(70px, 15svh, 100px)!important;
+  font-size:clamp(34px, 9vw, 46px)!important;
+}
+.wallet-file-note{font-size:clamp(11px, 3vw, 14px)!important}
+.wallet-preview img{max-height:clamp(90px, 20svh, 150px)!important}
+.wallet-confirm{
+  height:clamp(62px, 11svh, 84px)!important;
+  font-size:clamp(22px, 6vw, 28px)!important;
+}
+.wallet-demo-note{font-size:11px!important;margin-top:7px!important}
+@media(max-height:700px){
+ .wallet-modal-screen{align-items:flex-start!important}
+ .wallet-modal-head{height:100px!important}
+ .wallet-instruction{margin-bottom:10px!important}
+ .wallet-form-row{margin-bottom:10px!important}
+ .wallet-upload-row{margin-bottom:10px!important}
+}
+
+
+.payment-brand-orange{color:#f58220!important}
+.payment-brand-orange .vodafone-symbol{background:#f58220!important}
+.payment-brand-etisalat{color:#58a946!important}
+.payment-brand-etisalat .vodafone-symbol{background:#58a946!important}
+.payment-brand-binance{color:#222!important}
+.payment-brand-binance .vodafone-symbol{background:#f0b90b!important;color:#222!important}
+
+
+.deposit-success-overlay{position:fixed;inset:0;background:rgba(20,45,65,.48);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:16px 16px 30px;overflow:auto}
+.deposit-success-card{width:100%;max-width:660px;margin:8vh auto 0;background:#fff;border-radius:5px;overflow:hidden;box-shadow:0 8px 28px #0003;direction:rtl}
+.deposit-success-head{height:164px;display:flex;align-items:center;justify-content:center;position:relative;background:#fff}
+.deposit-success-head .wallet-success-brand{transform:scale(.9);pointer-events:none}
+.deposit-success-close{position:absolute;top:10px;right:14px;border:0;background:transparent;color:#c7c7c7;font-size:34px;line-height:1;cursor:pointer;padding:0 5px}
+.deposit-success-message{background:#f1f1f1;border-top:3px solid #eee;padding:24px 18px;text-align:right;color:#777;font-size:21px}
+@media(max-width:480px){.deposit-success-head{height:150px}.deposit-success-message{font-size:18px;padding:20px 15px}}
+
+
+/* Crash demo game */
+.crash-screen{background:#10111d;color:#f7f7fb;min-height:calc(100svh - 68px);padding-bottom:24px}
+.crash-screen .pagebar{color:#fff;border-color:#282a3b}
+.crash-head-actions{display:flex;gap:10px;padding:14px 16px}
+.crash-head-actions button{flex:1;border:1px solid #f47716;color:#ff861c;background:#1b1d2d;border-radius:9px;padding:13px 8px;font-weight:bold}
+.crash-head-actions button:last-child{background:#f45b00;color:#fff}
+.crash-stage{position:relative;margin:14px 16px 10px;height:clamp(330px,56vw,430px);border-radius:18px;background:radial-gradient(ellipse at 52% 100%,#30324d 0%,#202237 48%,#151725 100%);overflow:hidden;border:1px solid #303249;box-shadow:inset 0 1px 0 #ffffff0a,0 12px 30px #0003}
+.crash-grid{position:absolute;inset:16px 12px 22px;background:repeating-linear-gradient(0deg,transparent 0 65px,#ffffff0d 66px 67px),repeating-linear-gradient(90deg,transparent 0 65px,#ffffff08 66px 67px)}
+.crash-forecast{position:absolute;top:18px;right:16px;background:#ffd431;color:#57310a;border-radius:11px;padding:12px 18px;text-align:right;font-weight:bold;min-width:180px;box-shadow:0 5px 20px #0004}
+.crash-forecast small{display:block;font-size:13px}.crash-forecast strong{display:block;font-size:28px;direction:ltr;text-align:right}
+.crash-flight-mark{position:absolute;left:5%;bottom:9%;width:68px;height:68px;z-index:3;transform:translate(0,0) rotate(45deg);filter:drop-shadow(0 8px 12px #ff6b1b66);transition:left .12s linear,bottom .12s linear;transform-origin:center;will-change:left,bottom,transform}
+.crash-flight-mark svg{width:100%;height:100%;overflow:visible}.crash-flight-mark .rocket-flame{transform-origin:50% 0;animation:flamePulse .22s ease-in-out infinite alternate}
+.crash-flight-mark.exploded{animation:rocketBurst .55s ease-out forwards;filter:drop-shadow(0 0 18px #ff7a24)}
+.crash-explosion{position:absolute;left:68%;top:24%;width:24px;height:24px;opacity:0;transform:translate(-50%,-50%) scale(.1);border-radius:50%;background:radial-gradient(circle,#fff9c8 0 10%,#ffcf42 20%,#ff7927 42%,#f13c22 60%,transparent 72%);z-index:4;pointer-events:none}
+.crash-explosion.show{animation:explosionPop .8s ease-out forwards}
+.crash-explosion:before,.crash-explosion:after{content:"";position:absolute;inset:-35px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 12deg,#ffb52e 13deg 17deg,transparent 18deg 30deg);mask:radial-gradient(circle,transparent 0 30%,#000 34% 48%,transparent 53%);}
+.crash-explosion:after{inset:-58px;transform:rotate(12deg) scale(.7);opacity:.7}
+@keyframes flamePulse{to{transform:scaleY(1.35) scaleX(.82);opacity:.8}}
+@keyframes rocketBurst{to{transform:translate(18px,-10px) scale(.2) rotate(20deg);opacity:0}}
+@keyframes explosionPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.4)}}
+.crash-mult{position:absolute;bottom:22px;right:22px;font-size:clamp(44px,12vw,72px);font-weight:900;direction:ltr}
+.crash-status{position:absolute;left:14px;top:18px;color:#aeb3c7;font-size:13px}
+.crash-history{display:flex;gap:9px;overflow:auto;padding:4px 18px 18px;scrollbar-width:none}
+.crash-history span{flex:0 0 auto;border:1px solid #292b40;border-radius:30px;padding:8px 14px;font-weight:bold;color:#54d67a}
+.crash-history .low{color:#ff707b}.crash-history .mid{color:#ffd34d}
+.crash-lanes{padding:0 16px;display:grid;gap:14px}
+.crash-lane{background:#222438;border:1px solid #303249;border-radius:12px;padding:13px;display:grid;grid-template-columns:1.4fr .9fr;gap:10px;align-items:start}
+.crash-lane input[type=number]{width:100%;background:#fff;border:0;border-radius:8px;padding:15px 12px;font-size:23px;font-weight:bold;color:#161925;min-width:0}
+.crash-fast{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
+.crash-fast button{background:#202236;color:#fff;padding:10px 2px;border-radius:6px;font-weight:bold}
+.crash-lane-side{display:grid;gap:9px}
+.crash-auto{border:1px solid #f47716;background:#222438;color:#ff8b26;border-radius:8px;padding:11px 5px;font-weight:bold;font-size:14px}
+.crash-bet{background:#ff6500;color:white;border-radius:9px;padding:18px 5px;font-weight:900;min-height:92px;font-size:18px;box-shadow:0 5px 0 #a94300}
+.crash-cash{background:#16a765;color:white;border-radius:9px;padding:14px 5px;font-weight:bold;display:none}
+.crash-lane-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#aeb0c1;font-size:13px}
+.crash-lane-foot label{display:flex;align-items:center;gap:7px}.crash-lane-foot input{width:18px;height:18px;accent-color:#ff6500}
+.crash-demo-note{color:#9fa3b8;font-size:11px;text-align:center;padding:16px 22px 0;line-height:1.7}
+@media(max-width:480px){.crash-stage{height:clamp(300px,88vw,370px);margin:12px}.crash-forecast{top:14px;right:12px;min-width:150px;padding:10px 13px}.crash-forecast strong{font-size:25px}.crash-mult{font-size:clamp(40px,11vw,58px);right:14px;bottom:16px}.crash-flight-mark{width:58px;height:58px}.crash-lanes{padding-inline:12px}.crash-lane{padding:10px;gap:8px}.crash-bet{font-size:16px;min-height:84px}}
+@media(prefers-reduced-motion:reduce){.crash-flight-mark,.crash-flight-mark .rocket-flame,.crash-explosion{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="register" class="screen active">
+    <div class="reg-intro"><div class="reg-panel">
+      <h1 class="reg-title">التسجيل</h1>
+      <button class="method" onclick="show('quick')"><span>بنقرة واحدة</span><span class="method-icon">ϟ</span></button>
+      <button class="method" onclick="show('quick')"><span>بالبريد الإلكتروني</span><span class="method-icon">✉</span></button>
+      <button class="method" onclick="show('quick')"><span>برقم الهاتف</span><span class="method-icon">♧</span></button>
+      <div class="login-line">لديك حساب بالفعل؟ <span class="link" onclick="show('login')">تسجيل الدخول</span></div>
+    </div></div>
+  </section>
+
+  <section id="quick" class="screen">
+    <div class="subhead"><button class="back" onclick="show('register')">‹</button><div>التسجيل<br><small style="font-size:22px">بنقرة واحدة</small></div></div>
+    <div class="formwrap">
+      <div class="formcard">
+        <div class="field"><label>الدولة <span class="link">*</span></label><select><option>مصر (EG)</option><option>السعودية (SA)</option></select></div>
+        <div class="field"><label>العملة <span class="link">*</span></label><select><option>جنيه مصري (EGP)</option><option>دولار أمريكي (USD)</option></select></div>
+        <div class="field"><label>كود الخصم (إن وجد)</label><input placeholder="أدخل كود الخصم"></div>
+        <div class="field"><label>البونص</label><select><option>بونص الرياضة</option><option>بدون بونص</option></select></div>
+      </div>
+      <div class="policy">▤　الشروط والأحكام<br>▤　سياسة الخصوصية</div>
+      <label class="agree"><input type="checkbox" id="agree" checked><span>أنا أبلغ من العمر 18 عاماً فأكثر وأؤكد أنني قرأت ووافقت على الشروط والأحكام وسياسة الخصوصية الخاصة.</span></label>
+    </div>
+    <div class="sticky-action"><button class="primary" onclick="createDemo()">تسجيل</button></div>
+  </section>
+
+  <section id="login" class="screen">
+    <div class="subhead"><button class="back" onclick="show('register')">‹</button>تسجيل الدخول</div>
+    <div class="formwrap"><div class="formcard">
+      <div class="field"><label>اسم المستخدم</label><input id="loginuser" placeholder="اسم المستخدم"></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"></div>
+    </div><p class="login-line">1xbet</p><button class="primary" onclick="show('home')">دخول للمعاينة</button></div>
+  </section>
+
+  <section id="home" class="screen">
+    <div class="home-top"><div class="logo">1X<span>BET</span></div><div style="display:flex;gap:12px"><button class="round" onclick="show('register')">⇥</button><button class="round" onclick="toast('لا توجد إشعارات جديدة')">♧</button></div></div>
+    <div class="home-title">الألعاب السريعة</div>
+    <div class="balancebar"><button class="deposit-quick" onclick="show('deposit')">＋ إيداع</button><div class="balance"><span>0.00 ج.م</span><span class="round">▣</span></div></div>
+    <div class="filters">
+      <button class="filter" onclick="filterGames('all',this)">تصنيف ☷</button>
+      <button class="filter active" onclick="filterGames('all',this)">الكل</button>
+      <button class="filter" onclick="filterGames('best',this)">الأفضل</button>
+      <button class="filter" onclick="filterGames('popular',this)">الأكثر لعباً</button>
+    </div>
+    <div class="games">
+      <div class="game" data-kind="popular"><div class="game-art apple"><span>🍎</span></div><div class="game-info"><span>تفاحة الحظ</span><span class="star">★</span></div></div>
+      <div class="game" data-kind="best" onclick="openCrash()"><div class="tag">الأفضل</div><div class="game-art crash"><span>✈️</span></div><div class="game-info"><span>الطائرة</span><span class="star">★</span></div></div>
+      <div class="game" data-kind="popular"><div class="game-art hilo"><span>HI-LO</span></div><div class="game-info"><span>الملكي: أعلى أم أقل</span><span class="star">☆</span></div></div>
+      <div class="game" data-kind="best"><div class="tag">الأفضل</div><div class="game-art gems"><span>💎</span></div><div class="game-info"><span>رحلة الجواهر</span><span class="star">☆</span></div></div>
+    </div>
+  </section>
+
+  <section id="deposit" class="screen">
+    <div class="pagebar"><button onclick="show('home')" style="background:none;color:inherit;font-size:36px">‹</button><span>إيداع الأموال</span><button onclick="toast('تم تحديث العرض')" style="background:none;color:inherit;font-size:30px">⟳</button></div>
+    <div class="deposit-page">
+      <div class="account"><span>الحساب 15755587223</span><button onclick="copyText('15755587223')" style="background:none;color:#28723d;font-size:27px">▢</button></div>
+      <div class="green-label">طرق الدفع</div>
+      <div class="accordion" onclick="toggleAccordion(this)"><span>اصبح وكيل </span><span class="alert-icon">!</span></div>
+      <div class="accordion" onclick="toggleAccordion(this)"><span>مشكلة خاصة بواجهة الإيداع</span><span class="alert-icon">!</span></div>
+      <div class="recommended"><h3>موصى بها</h3><div class="payments">
+        <button class="payment" type="button" onclick="openWallet('فودافون كاش')"><div class="paylogo" style="color:#d71920"><span class="symbol">◉</span>vodafone<br>CASH</div><div class="payname">فودافون كاش</div></button>
+        <button class="payment" type="button" onclick="openWallet('أورانج كاش')"><div class="paylogo" style="color:#f58220"><span class="symbol">▬</span>Orange<br>Cash</div><div class="payname">أورانج كاش</div></button>
+        <button class="payment" type="button" onclick="openWallet('اتصالات كاش')"><div class="paylogo" style="color:#65a947"><span class="symbol">e</span> e&amp; money</div><div class="payname">اتصالات كاش</div></button>
+        <button class="payment" type="button" onclick="openWallet('بينانس')"><div class="paylogo" style="color:#222"><span class="symbol">◆</span> BINANCE</div><div class="payname">بينانس</div></button>
+      </div></div>
+      <p style="text-align:center;color:#65737c;font-size:16px;margin:24px 0 0"></p>
+    </div>
+  </section>
+
+
+
+  <section id="crashGame" class="screen crash-screen">
+    <div class="pagebar"><button onclick="show('home')" style="background:none;color:inherit;font-size:36px">‹</button><span>لعبة الطائرة</span><span style="font-size:15px;color:#ff8b26">CRASH</span></div>
+    <div class="crash-head-actions"><button onclick="toast('اللعبة محاكاة تجريبية')">◷ السجل</button><button onclick="toast('قواعد المحاكاة: راهن ثم اسحب قبل الانفجار')">الشروط والأحكام</button></div>
+    <div class="crash-stage"><div class="crash-grid"></div><div class="crash-status" id="crashStatus">الجولة جاهزة</div><div class="crash-forecast"><small>نتيجة الجولة القادمة</small><strong id="crashForecast">3.00x</strong></div><div class="crash-flight-mark" id="crashPlane" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><defs><linearGradient id="rocketBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff2b0"/><stop offset=".45" stop-color="#ff9b35"/><stop offset="1" stop-color="#e84919"/></linearGradient><linearGradient id="rocketFire" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff5a0"/><stop offset=".5" stop-color="#ff9a20"/><stop offset="1" stop-color="#f04418"/></linearGradient></defs><path class="rocket-flame" d="M43 69 Q50 88 57 98 Q62 82 57 68Z" fill="url(#rocketFire)"/><path d="M50 8 C67 22 72 43 62 68 L50 78 L38 68 C28 43 33 22 50 8Z" fill="url(#rocketBody)" stroke="#ffe1a0" stroke-width="2"/><path d="M37 53 L18 70 L39 67 M63 53 L82 70 L61 67" fill="#ef5b22" stroke="#ffb34d" stroke-width="2"/><circle cx="50" cy="39" r="8" fill="#68d9ff" stroke="#fff" stroke-width="3"/><path d="M46 31 Q50 27 54 31" fill="none" stroke="#fff" stroke-width="2"/></svg></div><div class="crash-explosion" id="crashExplosion"></div><div class="crash-mult" id="crashMult">1.00x</div></div>
+    <div class="crash-history" id="crashHistory"><span>2.78x</span><span>2.41x</span><span class="low">1.38x</span><span class="mid">11.42x</span><span class="low">1.85x</span><span>3.12x</span></div>
+    <div class="crash-lanes">
+      <div class="crash-lane" data-lane="0"><div><input type="number" min="1" step="1" value="10" class="crash-stake" aria-label="مبلغ الرهان الأول"><div class="crash-fast"><button onclick="setCrashStake(0,10)">10</button><button onclick="setCrashStake(0,50)">50</button><button onclick="setCrashStake(0,100)">100</button><button onclick="setCrashStake(0,500)">500</button><button onclick="setCrashStake(0,1000)">1000</button><button onclick="setCrashStake(0,5000)">5000</button></div></div><div class="crash-lane-side"><button class="crash-auto" onclick="toggleCrashAuto(0)">تفعيل اللعب التلقائي</button><button class="crash-bet" onclick="placeCrashBet(0)">رهان الجولة التالية</button><button class="crash-cash" onclick="cashCrash(0)">سحب الأرباح</button></div><div class="crash-lane-foot"><label><input type="checkbox" class="crash-auto-check" onchange="setCrashAuto(0,this.checked)"> تحصيل تلقائي</label><span>عند <b class="crash-auto-value">2.00</b>x</span><b class="crash-result">—</b></div></div>
+      <div class="crash-lane" data-lane="1"><div><input type="number" min="1" step="1" value="10" class="crash-stake" aria-label="مبلغ الرهان الثاني"><div class="crash-fast"><button onclick="setCrashStake(1,10)">10</button><button onclick="setCrashStake(1,50)">50</button><button onclick="setCrashStake(1,100)">100</button><button onclick="setCrashStake(1,500)">500</button><button onclick="setCrashStake(1,1000)">1000</button><button onclick="setCrashStake(1,5000)">5000</button></div></div><div class="crash-lane-side"><button class="crash-auto" onclick="toggleCrashAuto(1)">تفعيل اللعب التلقائي</button><button class="crash-bet" onclick="placeCrashBet(1)">رهان الجولة التالية</button><button class="crash-cash" onclick="cashCrash(1)">سحب الأرباح</button></div><div class="crash-lane-foot"><label><input type="checkbox" class="crash-auto-check" onchange="setCrashAuto(1,this.checked)"> تحصيل تلقائي</label><span>عند <b class="crash-auto-value">2.00</b>x</span><b class="crash-result">—</b></div></div>
+    </div>
+    <div class="crash-demo-note">لا يمكنك بدء أي رهان بدون رصيد. اشحن حسابك أولاً حتى تتمكن من اللعب.</div>
+  </section>
+
+  <section id="walletDetail" class="screen wallet-modal-screen" aria-label="تفاصيل الإيداع">
+    <div class="wallet-modal">
+      <div class="wallet-modal-head">
+        <button class="wallet-close" type="button" aria-label="إغلاق" onclick="show('deposit')">×</button>
+        <div id="paymentBrand" class="vodafone-mark">
+          <span class="vodafone-symbol">6</span>
+          <span class="vodafone-word">vodafone<br><b>CASH</b></span>
+        </div>
+      </div>
+      <div class="wallet-modal-body">
+        <div class="wallet-instruction">قبل إنشاء الطلب، حوّل المبلغ خلال 10 دقائق باستخدام بيانات الدفع الموضحة أدناه.</div>
+        <div class="wallet-number-row">
+          <button type="button" class="wallet-copy" onclick="copyText('01062097463')" aria-label="نسخ رقم المحفظة">▢</button>
+          <strong dir="ltr">01062097463</strong>
+          <span>رقم المحفظة</span>
+        </div>
+        <div class="wallet-form-row amount-row">
+          <label for="walletAmount">المبلغ (الحد الأدنى 350 ج.م / الحد الأقصى 30,000.00 ج.م):</label>
+          <input id="walletAmount" type="number" min="350" max="30000" inputmode="decimal" placeholder="0.00">
+        </div>
+        <div class="wallet-form-row phone-row">
+          <label for="senderPhone">اكتب رقمك الذي أرسلت منه:</label>
+          <input id="senderPhone" type="tel" inputmode="tel" placeholder="رقمًا 11">
+        </div>
+        <div class="wallet-upload-row">
+          <label for="receiptImage">قم بتحميل لقطة شاشة للحوالة إلى المحفظة المحددة من تطبيق الدفع الخاص بك، على سبيل المثال: فودافون كاش</label>
+          <label class="wallet-upload-button" for="receiptImage" aria-label="اختيار صورة من الهاتف">
+            <span>⇧</span>
+          </label>
+          <input id="receiptImage" class="wallet-file-input" type="file" accept="image/*">
+          <div class="wallet-file-note">(png / jpeg / jpg — الحد الأقصى لحجم الصورة 20 ميجابايت)</div>
+          <div id="receiptPreview" class="wallet-preview" style="display:none">
+            <img id="receiptThumb" alt="معاينة الصورة المختارة">
+          </div>
+        </div>
+        <button class="wallet-confirm" type="button" onclick="submitDemoDeposit()">تأكيد</button>
+        <p class="wallet-demo-note">تاكد من ادخل بيانات الايداع صحيحة</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cashback" class="screen">
+    <div class="pagebar"><button onclick="show('home')" style="background:none;font-size:36px">‹</button><span>الكاش باك</span><span>♧</span></div>
+    <div class="detailpage"><div class="detailbox"><h2>الكاش باك</h2><p>صفحة  لعرض تفاصيل المكافآت والعروض.</p></div></div>
+  </section>
+  <section id="withdraw" class="screen">
+    <div class="pagebar"><button onclick="show('home')" style="background:none;font-size:36px">‹</button><span>سحب الأموال</span><span>↓</span></div>
+    <div class="detailpage"><div class="detailbox"><h2>السحب</h2><p>لا توجد اموال لسحب</p></div></div>
+  </section>
+  <section id="bonus" class="screen">
+    <div class="pagebar"><button onclick="show('home')" style="background:none;font-size:36px">‹</button><span>البونصات</span><span>🎁</span></div>
+    <div class="detailpage"><div class="detailbox"><h2>البونصات</h2><p>بونص اول ايداع 200%</p></div></div>
+  </section>
+</div>
+
+<div class="bottomnav" id="bottomnav" style="display:none">
+  <button class="navitem" onclick="show('favorites')"><span class="ico">☆</span>المفضلة</button>
+  <button class="navitem" onclick="show('withdraw')"><span class="ico">↓</span>سحب</button>
+  <button class="navitem" onclick="show('cashback')"><span class="ico">▣</span>الكاش باك</button>
+  <button class="navitem" onclick="show('bonus')"><span class="ico">♙</span>البونصات</button>
+  <button class="navitem active" onclick="show('home')"><span class="ico">⚄</span>كل الألعاب</button>
+</div>
+<div class="overlay" id="success">
+  <div class="modal">
+    <div class="checkmark">✓</div><h2>تم التسجيل بنجاح!</h2>
+    <div class="credentials"><div class="credrow"><span>اسم المستخدم</span><b id="demoUser">—</b></div><div class="credrow"><span>كلمة المرور</span><b id="demoPass">—</b></div></div>
+    <div class="twobtn"><button class="softbtn" onclick="shareDemo()">مشاركة　↗</button><button class="softbtn" onclick="copyText('15755587223 / DEMO-1234')">نسخ　▢</button></div>
+    <button class="primary" onclick="document.getElementById('success').style.display='none';show('home')">التالي</button>
+  </div>
+</div>
+<div class="notice" id="notice"></div>
+
+<div class="deposit-success-overlay" id="depositSuccess" role="dialog" aria-modal="true" aria-label="تم إنشاء طلب الإيداع">
+  <div class="deposit-success-card">
+    <div class="deposit-success-head">
+      <button class="deposit-success-close" type="button" aria-label="إغلاق" onclick="closeDepositSuccess()">×</button>
+      <div id="successPaymentBrand" class="wallet-success-brand"></div>
+    </div>
+    <div class="deposit-success-message">تم إنشاء طلب الإيداع بنجاح.</div>
+  </div>
+</div>
+
+<script>
+
+let currentDemoUser='', currentDemoPass='';
+function createUniqueDemoId(){
+  const key='demoAccountsV1';
+  let accounts=[];
+  try{accounts=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(accounts))accounts=[];}catch(e){accounts=[];}
+  let id='';
+  do{id=String(Math.floor(10000000000+Math.random()*90000000000));}while(accounts.some(a=>a&&a.id===id));
+  currentDemoUser=id;
+  currentDemoPass='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  accounts.push({id,createdAt:new Date().toISOString()});
+  try{localStorage.setItem(key,JSON.stringify(accounts));}catch(e){}
+  return id;
+}
+
+let crashBalance=0, crashRunning=false, crashMultiplier=1, crashPoint=3, crashTimer=null, crashBets=[null,null], crashQueuedBets=[null,null], crashAuto=[false,false], crashNextRoundTimer=null, crashRoundStartedAt=0, crashOpened=false;
+function openCrash(){show('crashGame');updateCrashBalance();if(!crashOpened){crashOpened=true;prepareCrashRound();crashNextRoundTimer=setTimeout(startCrashRound,5000);document.getElementById('crashStatus').textContent='الجولة تبدأ خلال 5 ثوانٍ';}}
+function updateCrashBalance(){/* الرصيد الافتراضي مخفي من الواجهة */}
+function setCrashStake(i,v){document.querySelectorAll('.crash-lane')[i].querySelector('.crash-stake').value=v;}
+function setCrashAuto(i,on){crashAuto[i]=!!on;const lane=document.querySelectorAll('.crash-lane')[i];lane.querySelector('.crash-auto-check').checked=crashAuto[i];lane.querySelector('.crash-auto').textContent=crashAuto[i]?'اللعب التلقائي مفعّل':'تفعيل اللعب التلقائي';toast(crashAuto[i]?'تم تفعيل التحصيل التلقائي':'تم إيقاف التحصيل التلقائي');}
+function toggleCrashAuto(i){setCrashAuto(i,!crashAuto[i]);}
+function placeCrashBet(i){if(!Number.isFinite(crashBalance)||crashBalance<=0){toast('لا يمكنك اللعب بدون رصيد. اشحن حسابك أولاً حتى تتمكن من بدء الرهان.');show('deposit');return;}const lane=document.querySelectorAll('.crash-lane')[i],amount=Number(lane.querySelector('.crash-stake').value);if(!Number.isFinite(amount)||amount<1){toast('اكتب مبلغ رهان صحيح');return;}if(crashQueuedBets[i]){toast('تم تسجيل رهان بالفعل للجولة القادمة');return;}if(amount>crashBalance){toast('رصيدك غير كافٍ لهذا الرهان. اشحن حسابك أولاً.');show('deposit');return;}crashQueuedBets[i]={amount,active:true};crashBalance-=amount;lane.querySelector('.crash-bet').textContent='تم تسجيل الرهان';lane.querySelector('.crash-bet').disabled=true;lane.querySelector('.crash-cash').style.display='none';lane.querySelector('.crash-result').textContent='بانتظار الجولة القادمة';updateCrashBalance();}
+function prepareCrashRound(){crashPoint=+(1.08+Math.random()*7.5).toFixed(2);const f=document.getElementById('crashForecast');if(f)f.textContent=crashPoint.toFixed(2)+'x';}
+function startCrashRound(){if(crashRunning)return;crashRunning=true;crashRoundStartedAt=Date.now();crashMultiplier=1;document.getElementById('crashStatus').textContent='الطائرة في الجو';document.getElementById('crashMult').textContent='1.00x';const mark=document.getElementById('crashPlane');mark.classList.remove('exploded');mark.style.left='8%';mark.style.bottom='8%';const burst=document.getElementById('crashExplosion');if(burst)burst.classList.remove('show');crashBets=crashQueuedBets;crashQueuedBets=[null,null];document.querySelectorAll('.crash-lane').forEach((lane,i)=>{const bet=crashBets[i];lane.querySelector('.crash-cash').style.display=bet?'block':'none';lane.querySelector('.crash-bet').disabled=!!bet;lane.querySelector('.crash-bet').textContent=bet?'الرهان في الجولة':'رهان الجولة التالية';if(bet)lane.querySelector('.crash-result').textContent='الجولة بدأت';});
+// The next round is scheduled five seconds after this round ends.
+crashTimer=setInterval(()=>{const elapsed=(Date.now()-crashRoundStartedAt)/1000;crashMultiplier=+Math.exp(elapsed/9.5).toFixed(2);document.getElementById('crashMult').textContent=crashMultiplier.toFixed(2)+'x';const progress=Math.min(1,elapsed/Math.max(5,Math.log(crashPoint)*9.5));const mark=document.getElementById('crashPlane');const stage=document.querySelector('.crash-stage');const size=mark.offsetWidth;const startX=stage.clientWidth*.08,startY=stage.clientHeight*.08;const travel=Math.max(0,Math.min(stage.clientWidth-size-startX-stage.clientWidth*.06,stage.clientHeight-size-startY-stage.clientHeight*.06));const offset=travel*progress;mark.style.left=(startX+offset)+'px';mark.style.bottom=(startY+offset)+'px';crashBets.forEach((bet,i)=>{if(bet&&bet.active&&crashAuto[i]){const lane=document.querySelectorAll('.crash-lane')[i],target=Number(lane.querySelector('.crash-auto-value').textContent)||2;if(crashMultiplier>=target)cashCrash(i,true);}});if(crashMultiplier>=crashPoint)endCrashRound();},100);}
+function cashCrash(i,automatic=false){const bet=crashBets[i];if(!crashRunning||!bet||!bet.active)return;if(crashMultiplier>=crashPoint)return;bet.active=false;const win=+(bet.amount*crashMultiplier).toFixed(2);crashBalance+=win;const lane=document.querySelectorAll('.crash-lane')[i];lane.querySelector('.crash-cash').style.display='none';lane.querySelector('.crash-result').textContent='+'+win.toFixed(2)+' افتراضي';toast((automatic?'تحصيل تلقائي: ':'تم السحب: ')+win.toFixed(2));updateCrashBalance();}
+function endCrashRound(){clearInterval(crashTimer);crashRunning=false;document.getElementById('crashStatus').textContent='انفجرت الطائرة عند '+crashPoint.toFixed(2)+'x';document.getElementById('crashMult').textContent=crashPoint.toFixed(2)+'x';const mark=document.getElementById('crashPlane');mark.classList.add('exploded');const burst=document.getElementById('crashExplosion');if(burst){const stage=document.querySelector('.crash-stage');const mark=document.getElementById('crashPlane');burst.style.left=(mark.offsetLeft+mark.offsetWidth/2)+'px';burst.style.top=(stage.clientHeight-mark.offsetTop-mark.offsetHeight/2)+'px';burst.classList.add('show');}const hist=document.getElementById('crashHistory'),tag=document.createElement('span');tag.textContent=crashPoint.toFixed(2)+'x';if(crashPoint<2)tag.className='low';else if(crashPoint<4)tag.className='mid';hist.prepend(tag);crashBets.forEach((bet,i)=>{const lane=document.querySelectorAll('.crash-lane')[i];if(bet&&bet.active)lane.querySelector('.crash-result').textContent='خسرت الجولة';lane.querySelector('.crash-bet').disabled=!!crashQueuedBets[i];lane.querySelector('.crash-bet').textContent=crashQueuedBets[i]?'تم تسجيل الرهان':'رهان الجولة التالية';lane.querySelector('.crash-cash').style.display='none';crashBets[i]=null;});prepareCrashRound();document.getElementById('crashStatus').textContent='الجولة القادمة بعد 5 ثوانٍ';clearTimeout(crashNextRoundTimer);crashNextRoundTimer=setTimeout(startCrashRound,5000);}
+
+function show(id){
+ const modal=document.getElementById('walletDetail');
+ if(id==='walletDetail'){
+   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+   const deposit=document.getElementById('deposit');
+   if(deposit)deposit.classList.add('active');
+   if(modal)modal.classList.add('active');
+ }else{
+   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+   const target=document.getElementById(id);
+   if(target)target.classList.add('active');
+   if(modal)modal.classList.remove('active');
+ }
+ document.getElementById('bottomnav').style.display=['home','deposit','cashback','withdraw','bonus'].includes(id)?'flex':'none';
+ document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+ window.scrollTo(0,0);
+}
+function createDemo(){
+ if(!document.getElementById('agree').checked){toast('يرجى تحديد الموافقة للمتابعة');return;}
+ createUniqueDemoId();
+ document.getElementById('demoUser').textContent=currentDemoUser;
+ document.getElementById('demoPass').textContent=currentDemoPass;
+ document.querySelector('#success .softbtn:nth-child(2)').setAttribute('onclick',`copyText('${currentDemoUser} / ${currentDemoPass}')`);
+ document.querySelector('#success .softbtn:nth-child(1)').setAttribute('onclick',`shareDemo()`);
+ document.getElementById('success').style.display='flex';
+}
+function toast(msg){const n=document.getElementById('notice');n.textContent=msg;n.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>n.style.display='none',2400)}
+async function copyText(t){
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(String(t));
+      copied = true;
+    }
+  } catch (e) {}
+  if (!copied) {
+    const field = document.createElement('textarea');
+    field.value = String(t);
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.left = '-9999px';
+    field.style.top = '0';
+    document.body.appendChild(field);
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    field.remove();
+  }
+  if (copied) {
+    toast('تم نسخ رقم المحفظة');
+  } else {
+    toast('تعذر النسخ تلقائيًا، اضغط مطولًا على الرقم لنسخه');
+  }
+}
+function shareDemo(){const details=currentDemoUser+' / '+currentDemoPass;if(navigator.share){navigator.share({title:'بيانات الحساب التجريبي',text:details})}else copyText(details)}
+function toggleAccordion(el){const open=el.dataset.open==='1';el.dataset.open=open?'0':'1';el.style.background=open?'#d9dfe1':'#cbd5d9';toast(open?'':'تم فتح القسم التجريبي')}
+
+function openWallet(method){
+ const amount=document.getElementById('walletAmount');
+ const phone=document.getElementById('senderPhone');
+ const image=document.getElementById('receiptImage');
+ const preview=document.getElementById('receiptPreview');
+ if(amount) amount.value='';
+ if(phone) phone.value='';
+ if(image) image.value='';
+ if(preview) preview.style.display='none';
+
+ // Show the logo belonging only to the wallet the visitor selected.
+ const brand=document.getElementById('paymentBrand');
+ const brands={
+  'فودافون كاش':{symbol:'6',name:'vodafone',sub:'CASH',cls:''},
+  'أورانج كاش':{symbol:'◉',name:'Orange',sub:'Cash',cls:'payment-brand-orange'},
+  'اتصالات كاش':{symbol:'e&',name:'e& money',sub:'CASH',cls:'payment-brand-etisalat'},
+  'بينانس':{symbol:'◆',name:'BINANCE',sub:'PAY',cls:'payment-brand-binance'}
+ };
+ const item=brands[method]||brands['فودافون كاش'];
+ brand.className='vodafone-mark '+item.cls;
+ brand.innerHTML='<span class="vodafone-symbol">'+item.symbol+'</span><span class="vodafone-word">'+item.name+'<br><b>'+item.sub+'</b></span>';
+ show('walletDetail');
+}
+document.getElementById('receiptImage').addEventListener('change',function(){
+ const file=this.files&&this.files[0]; if(!file)return;
+ if(!file.type.startsWith('image/')){toast('اختر صورة فقط');this.value='';return;}
+ const reader=new FileReader();
+ reader.onload=e=>{document.getElementById('receiptThumb').src=e.target.result;document.getElementById('receiptPreview').style.display='block';};
+ reader.readAsDataURL(file);
+});
+function submitDemoDeposit(){
+ // Close only the payment-details window; keep the user on the deposit page.
+ const details=document.getElementById('walletDetail');
+ if(details)details.classList.remove('active');
+ const currentBrand=document.getElementById('paymentBrand');
+ const successBrand=document.getElementById('successPaymentBrand');
+ if(currentBrand && successBrand) successBrand.innerHTML=currentBrand.innerHTML;
+ const success=document.getElementById('depositSuccess');
+ if(success)success.style.display='flex';
+}
+function closeDepositSuccess(){
+ const success=document.getElementById('depositSuccess');
+ if(success)success.style.display='none';
+}
+
+function filterGames(kind,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.game').forEach(g=>g.style.display=(kind==='all'||g.dataset.kind===kind)?'block':'none')}
+</script>
+</body>
+</html>
